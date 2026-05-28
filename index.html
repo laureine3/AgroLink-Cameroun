@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<!-- 
+  DOCTYPE html : dit au navigateur que c'est une page HTML5 moderne
+  C'est TOUJOURS la première ligne d'un fichier HTML
+-->
+
+<html lang="fr">
+<!-- 
+  <html> : balise racine qui contient toute la page
+  lang="fr" : indique que la langue de la page est le français
+  (important pour Google et les lecteurs d'écran)
+-->
+
+<head>
+  <!-- 
+    <head> : contient les informations techniques de la page
+    Ces infos ne sont PAS visibles sur la page, mais elles sont essentielles
+  -->
+   <meta charset="UTF-8">
+  <!-- 
+    charset="UTF-8" : permet d'afficher les accents (é, è, ç, à...)
+    Sans ça, tes accents s'afficheraient mal
+  -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 
+    viewport : INDISPENSABLE pour le mobile-first
+    Cela dit au téléphone : "affiche la page à la bonne taille"
+    Sans ça, le site apparaîtrait tout petit sur mobile
+  -->
+
+  <meta name="description" content="AgroLink Cameroun — La marketplace qui connecte les agriculteurs aux acheteurs au Cameroun">
+  <!-- Description visible dans Google sous le titre du site -->
+  <title>AgroLink Cameroun</title>
+  
+  <!-- GOOGLE FONTS : on importe les polices Poppins et Roboto depuis internet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- FICHIERS CSS : on lie nos 3 fichiers de style -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- components.css = boutons, cartes, badges (composants réutilisables)-->
+  <link rel="stylesheet" href="css/responsive.css"-->
+   <!-- responsive.css = règles pour tablette et desktop (768px, 1200px) -->
+
+</head>
+<body>
+    <!--contient TOUT ce qui est visible sur la page
+    nous la divisons en grandes sections sémantiques :
+    header > main > footer -->
+  <header class="navbar">
+    <div class="navbar__container"> <!-- une boîte qui centre le contenu -->
+      <!-- LOGO AGROLINK -->
+      <a href="index.html" class="navbar__logo">
+      <img src="photos/logo.png" alt="Logo AgroLink Cameroun">
+      </a>
+
+      <!-- LIENS DE NAVIGATION (menu) -->
+      <nav class="navbar__nav" aria-label="Menu principal">
+        <!-- 
+          <nav> = balise sémantique pour la navigation
+          aria-label = description pour les lecteurs d'écran (accessibilité)
+        -->
+        <a href="index.html" class="navbar__link navbar__link--actif">Accueil</a>
+        <a href="annonces.html" class="navbar__link">Annonces</a>
+        <a href="detail.html" class="navbar__link">Détails</a>
+        <!-- Icône profil utilisateur -->
+        <a href="" class="navbar__profil" aria-label="Mon profil">
+          <img src="photos/icone.jpg" alt="Mon profil" width="32" height="32">
+        </a>
+      </nav>
+
+      <!-- BOUTON BURGER (visible seulement sur mobile) -->
+      <button class="navbar__burger" id="burger" aria-label="Ouvrir le menu">
+        <!-- 
+          Ce bouton apparaît sur mobile pour ouvrir/fermer le menu
+          Les 3 <span> forment les 3 traits du burger
+        -->
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       CONTENU PRINCIPAL DE LA PAGE
+       <main> = balise sémantique pour le contenu principal
+       ============================================================ -->
+  <main>
+
+    <!-- ============================================================
+         SECTION HERO (grande bannière verte en haut)
+         C'est la première chose que l'utilisateur voit
+         ============================================================ -->
+    <section class="hero">
+      <!-- 
+        <section> = une section thématique de la page
+        class="hero" = on lui donne un nom pour le cibler en CSS
+      -->
+
+      <div class="hero__container">
+
+        <!-- COLONNE GAUCHE : texte + boutons + stats -->
+        <div class="hero__texte">
+
+          <!-- Titre principal -->
+          <h1 class="hero__titre">
+            <!-- 
+              <h1> = le titre le plus important de la page
+              Il ne doit y en avoir qu'UN SEUL par page (règle SEO)
+            -->
+            La<br>
+            marketplace<br>
+            des agriculteurs<br>
+            <span class="hero__titre-accent">camerounais</span>
+            <!-- 
+              <span> = balise inline pour styliser UNE partie du texte
+              Ici on colore "camerounais" en jaune/vert différent
+            -->
+          </h1>
+
+          <!-- Sous-titre -->
+          <p class="hero__sous-titre">
+            <!-- <p> = paragraphe de texte normal -->
+            Vendez vos surplus, trouvez des produits frais directement auprès des producteurs locaux.
+          </p>
+
+          <!-- BOUTONS D'ACTION -->
+          <div class="hero__boutons">
+            <a href="annonces.html" class="btn btn--orange">Voir les annonces</a>
+            <!-- 
+              btn = classe de base du bouton
+              btn--orange = variante orange (couleur spécifique)
+            -->
+            <a href="publier.html" class="btn btn--blanc">Publier une annonce</a>
+            <!-- btn--blanc = variante blanc avec bordure -->
+          </div>
+
+          <!-- STATISTIQUES (1240 annonces / 803 agriculteurs / 10 régions) -->
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <span class="hero__stat-nombre">1240</span>
+              <span class="hero__stat-label">Annonces actives</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-nombre">803</span>
+              <span class="hero__stat-label">Agriculteurs inscrits</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-nombre">10</span>
+              <span class="hero__stat-label">Régions couvertes</span>
+            </div>
+          </div>
+
+        </div>
+        <!-- fin .hero__texte -->
+
+        <!-- COLONNE DROITE : photo de la femme agricultrice -->
+        <div class="hero__image">
+           <img src="photos/femme.png" 
+                    alt="Agricultrice camerounaise avec un panier de légumes"
+                    class="hero__photo">
+
+        </div>
+        <!-- fin .hero__image -->
+
+      </div>
+      <!-- fin .hero__container -->
+
+    </section>
+    <!-- fin .hero -->
+
+
+    <!--============================================================
+         SECTION CATÉGORIES
+         4 cartes de catégories avec couleurs différentes
+         ============================================================ -->
+    <section class="categories">
+
+      <div class="categories__container">
+
+        <!-- Titre de la section -->
+        <h2 class="categories__titre">Nos catégories</h2>
+        <p class="categories__sous-titre">Trouvez rapidement ce que vous cherchez</p>
+
+        <!-- GRILLE DES 4 CATÉGORIES -->
+        <div class="categories__grille">
+          <!-- 
+            CSS Grid va organiser ces 4 cartes automatiquement
+            Sur mobile : 2 colonnes
+            Sur desktop : 4 colonnes
+          -->
+
+          <!-- Catégorie 1 : Légumes (fond vert clair) -->
+          <!--  le liens pour vers une page --><a href="index.html" class="categorie-carte categorie-carte--verte">
+            <div class="categorie-carte__image">
+                <img src="photos/legumes.jfif" alt="Légumes frais">
+            </div>
+            <p class="categorie-carte__nom">Légumes</p>
+            <p class="categorie-carte__nb">412 annonces</p>
+          </a>
+
+          <!-- Catégorie 2 : Céréales (fond beige/crème) -->
+          <a href="index.html" class="categorie-carte categorie-carte--beige">
+            <div class="categorie-carte__image">
+                <img src="photos/cereale.jfif" alt="Céréales">
+              <div class="image-placeholder"></div>
+            </div>
+            <p class="categorie-carte__nom">Céréales</p>
+            <p class="categorie-carte__nb">412 annonces</p>
+          </a>
+
+          <!-- Catégorie 3 : Fruits (fond rose) -->
+          <a href="index.html" class="categorie-carte categorie-carte--rose">
+            <div class="categorie-carte__image">
+                <img src="photos/fruits.jfif" alt="Fruits frais">
+              <div class="image-placeholder"></div>
+            </div>
+            <p class="categorie-carte__nom">Fruits</p>
+            <p class="categorie-carte__nb">412 annonces</p>
+          </a>
+
+          <!-- Catégorie 4 : Tubercules (fond crème) -->
+          <a href="index.html" class="categorie-carte categorie-carte--creme">
+            <div class="categorie-carte__image">
+                <img src="photos/tubercules.jfif" alt="Tubercules">
+              <div class="image-placeholder"></div>
+            </div>
+            <p class="categorie-carte__nom">Tubercules</p>
+            <p class="categorie-carte__nb">412 annonces</p>
+          </a>
+
+        </div>
+        <!-- fin .categories__grille -->
+
+      </div>
+      <!-- fin .categories__container -->
+
+    </section>
+    <!-- fin .categories -->
+
+
+    
+    <section class="annonces">
+      <!-- ============================================================
+         SECTION ANNONCES RÉCENTES
+         Grille de 6 cartes produits (3 colonnes sur desktop)
+         ============================================================ -->
+      <div class="annonces__container">
+
+        <!-- En-tête de la section : titre + lien "Voir tout" -->
+        <div class="annonces__entete">
+          <h2 class="annonces__titre">Annonces récentes</h2>
+          <a href="annonces.html" class="annonces__voir-tout">Voir tout</a>
+        </div>
+
+        <!-- GRILLE DES ANNONCES -->
+        <div class="annonces__grille">
+          <!-- 
+            CSS Grid : 3 colonnes sur desktop, 2 sur tablette, 1 sur mobile
+            Chaque <article> = une carte annonce
+            <article> est la bonne balise pour un contenu indépendant
+          -->
+
+          <!-- CARTE ANNONCE 1 -->
+          <article class="carte-annonce">
+
+            <!-- Zone image de l'annonce -->
+            <div class="carte-annonce__image">
+                <img src="photos/tomate.jfif" 
+                     alt="Tomates fraîches"
+                     class="carte-annonce__photo">
+              <div class="image-placeholder image-placeholder--rose"></div>
+              <!-- Badge catégorie (étiquette verte sur la carte) -->
+              <span class="badge">Légumes</span>
+            </div>
+
+            <!-- Informations de l'annonce -->
+            <div class="carte-annonce__corps">
+              <h3 class="carte-annonce__titre">Tomate fraîche</h3>
+              <p class="carte-annonce__lieu">
+                <!-- icône de localisation -->
+                <span aria-hidden="true">📌</span> Yaoundé · Il y a 2h
+              </p>
+
+              <div class="carte-annonce__bas">
+                <span class="carte-annonce__prix">3500 f/kg</span>
+                <!-- Prix en couleur verte comme dans ta maquette -->
+
+                <a href="detail.html" class="btn btn--voir">Voir</a>
+                <!-- Petit bouton "Voir" avec bordure -->
+              </div>
+            </div>
+
+          </article>
+          <!-- fin carte 1 -->
+
+          <!-- CARTE ANNONCE 2 -->
+          <article class="carte-annonce">
+            <div class="carte-annonce__image">
+                <img src="photos/ananas.jfif" alt="ananas">
+              <div class="image-placeholder image-placeholder--rose"></div>
+              <span class="badge">fruits</span>
+            </div>
+            <div class="carte-annonce__corps">
+              <h3 class="carte-annonce__titre">Ananas</h3>
+              <p class="carte-annonce__lieu"><span aria-hidden="true">📍</span> Loum Il 36 min</p>
+              <div class="carte-annonce__bas">
+                <span class="carte-annonce__prix">300 l'unite</span>
+                <a href="detail.html" class="btn btn--voir">Voir</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARTE ANNONCE 3 -->
+          <article class="carte-annonce">
+            <div class="carte-annonce__image">
+                <img src="photos/manioc.jfif" alt="Tomates fraîches">
+              <div class="image-placeholder image-placeholder--rose"></div>
+              <span class="badge">tubercules</span>
+            </div>
+            <div class="carte-annonce__corps">
+              <h3 class="carte-annonce__titre">Manioc</h3>
+              <p class="carte-annonce__lieu"><span aria-hidden="true">📍</span>  Ouest Il y a 1h</p>
+              <div class="carte-annonce__bas">
+                <span class="carte-annonce__prix">1000Ffca/kg</span>
+                <a href="detail.html" class="btn btn--voir">Voir</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARTE ANNONCE 4 pasteque -->
+          <article class="carte-annonce">
+            <div class="carte-annonce__image">
+                <img src="photos/pasteque.jfif" alt="Oignons frais">
+              <div class="image-placeholder image-placeholder--orange"></div>
+              <span class="badge">fruits</span>
+            </div>
+            <div class="carte-annonce__corps">
+              <h3 class="carte-annonce__titre">Pasteque</h3>
+              <p class="carte-annonce__lieu"><span aria-hidden="true">📍</span>Douala Il 2 jours</p>
+              <div class="carte-annonce__bas">
+                <span class="carte-annonce__prix">100fcfa</span>
+                <a href="detail.html" class="btn btn--voir">Voir</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARTE ANNONCE 5-->
+          <article class="carte-annonce">
+            <div class="carte-annonce__image">
+                <img src="photos/oignon.jfif" alt="Bananes mûres">
+              <div class="image-placeholder image-placeholder--jaune"></div>
+              <span class="badge">legumes bulbeux</span>
+            </div>
+            <div class="carte-annonce__corps">
+              <h3 class="carte-annonce__titre">Oignons</h3>
+              <p class="carte-annonce__lieu"><span aria-hidden="true">📍</span>Maroua il y'a 24h</p>
+              <div class="carte-annonce__bas">
+                <span class="carte-annonce__prix"> 8 a 500fca</span>
+                <a href="detail.html" class="btn btn--voir">Voir</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARTE ANNONCE 6  -->
+          <article class="carte-annonce">
+            <div class="carte-annonce__image">
+                <img src="photos/pomme.jfif" alt="Riz ou farine">
+              <div class="image-placeholder image-placeholder--gris"></div>
+              <span class="badge">fruits</span>
+            </div>
+            <div class="carte-annonce__corps">
+              <h3 class="carte-annonce__titre">pommes</h3>
+              <p class="carte-annonce__lieu"><span aria-hidden="true">📍</span>Douala il y'a 3 jours </p>
+              <div class="carte-annonce__bas">
+                <span class="carte-annonce__prix">3 a 1000fcfa</span>
+                <a href="detail.html" class="btn btn--voir">Voir</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <!-- fin .annonces__grille -->
+
+      </div>
+      <!-- fin .annonces__container -->
+
+    </section>
+    <!-- fin .annonces -->
+
+  </main>
+  <!-- fin <main> -->
+
+
+  <!-- ============================================================
+       FOOTER (pied de page vert foncé)
+       ============================================================ -->
+  <footer class="footer">
+
+    <div class="footer__container">
+      <!-- 
+        Le footer est organisé en 4 colonnes sur desktop :
+        Logo + description | Liens | Aide | Contact
+        Sur mobile : empilées les unes sous les autres
+      -->
+
+      <!-- Colonne 1 : Logo + description -->
+      <div class="footer__marque">
+        <a href="index.html" class="footer__logo">
+            <img src="photos/logo.png" alt="AgroLink Cameroun" width="900">
+        </a>
+        <p class="footer__description">
+          La marketplace qui connecte les agriculteurs et acheteurs au cameroun
+        </p>
+        <p class="footer__copyright">
+          Copyright 2026 AgroLink Cameroun. Tous droits réservés
+        </p>
+      </div>
+
+      <!-- Colonne 2 : Liens -->
+      <nav class="footer__colonne" aria-label="Liens du site">
+        <h3 class="footer__colonne-titre">Liens</h3>
+        <a href="index.html" class="footer__lien">Accueil</a>
+        <a href="annonces.html" class="footer__lien">Annonces</a>
+        <a href="detail.html" class="footer__lien">Détails</a>
+        <a href="publier.html" class="footer__lien">Publier</a>
+        <a href="#" class="footer__lien">Agriculteurs</a>
+      </nav>
+
+      <!-- Colonne 3 : Aide -->
+      <nav class="footer__colonne" aria-label="Aide et support">
+        <h3 class="footer__colonne-titre">Aide</h3>
+        <a href="#" class="footer__lien">FAQ</a>
+        <a href="#" class="footer__lien">Contact</a>
+        <a href="#" class="footer__lien">Conditions</a>
+        <a href="#" class="footer__lien">Confidentialité</a>
+      </nav>
+
+      <!-- Colonne 4 : Contact -->
+      <div class="footer__colonne">
+        <h3 class="footer__colonne-titre">Contact</h3>
+        <p class="footer__contact-info">contact@agrolink.cm</p>
+        <p class="footer__contact-info">+237 672187612</p>
+        <p class="footer__contact-info">Douala Cameroun</p>
+      </div>
+
+    </div>
+    <!-- fin .footer__container -->
+
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

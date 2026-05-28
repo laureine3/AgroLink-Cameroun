@@ -1,0 +1,145 @@
+
+/* ===================================================
+   COMMENT FONCTIONNE LE MOBILE-FIRST ?
+
+   On code d'abord pour MOBILE (petit écran)
+   dans style.css. Ici on ajoute des règles
+   supplémentaires pour les GRANDS écrans.
+
+   @media = règle conditionnelle :
+   "applique ce CSS SEULEMENT si l'écran est
+    plus large que X pixels"
+
+   Breakpoints choisis :
+   - 320px  : mobile (styles de base dans style.css)
+   - 768px  : tablette
+   - 1200px : desktop
+   =================================================== */
+
+
+/* ===================================================
+   BREAKPOINT 768px — TABLETTE
+   L'écran est plus large qu'une tablette
+   =================================================== */
+@media (min-width: 768px) {
+
+  /* --- NAVBAR --- */
+  /* On affiche les liens de navigation */
+  .navbar__nav {
+    display: flex;
+    /* flex : s'affiche en ligne horizontale */
+  }
+
+  /* On cache le bouton burger sur tablette */
+  .navbar__burger {
+    display: none;
+  }
+
+  /* Logo : on affiche "CAMEROUN" */
+  .navbar__logo-cameroun {
+    display: inline;
+  }
+
+  /* --- HERO --- */
+  /* Sur tablette : 2 colonnes (60% texte / 40% image) */
+  .hero__container {
+    grid-template-columns: 1.2fr 1fr;
+    /* 1.2fr = 60% pour le texte, 1fr = 40% pour l'image */
+  }
+
+  .hero__titre {
+    font-size: var(--taille-4xl);
+    /* Titre plus grand sur tablette */
+  }
+
+  /* Boutons hero en ligne sur tablette */
+  .hero__boutons {
+    flex-direction: row;
+    /* row = côte à côte au lieu de empilés */
+  }
+
+  /* Image femme agricultrice visible sur tablette */
+  .hero__image-placeholder{
+    height: 360px;
+    max-width: 100%;
+  }
+
+  /* --- CATÉGORIES --- */
+  /* 4 colonnes sur tablette */
+  .categories__grille {
+    grid-template-columns: repeat(4, 1fr);
+    /* repeat(4, 1fr) = 4 colonnes égales */
+  }
+
+  /* --- ANNONCES --- */
+  /* 3 colonnes sur tablette */
+  .annonces__grille {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* --- FOOTER --- */
+  /* 2 colonnes sur tablette */
+  .footer__container {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    /* 4 colonnes : marque plus large, 3 colonnes égales */
+  }
+}
+
+
+/* ===================================================
+   BREAKPOINT 1200px — DESKTOP GRAND ÉCRAN
+   =================================================== */
+@media (min-width: 1200px) {
+
+  /* --- HERO --- */
+  .hero__titre {
+    font-size: 3rem;
+    /* 48px — encore plus grand sur desktop */
+  }
+
+  .hero__sous-titre {
+    font-size: var(--taille-base);
+    max-width: 420px;
+  }
+
+  /* Photo encore plus grande sur desktop */
+  .hero__image-placeholder {
+    height: 420px;
+  }
+
+  /* --- CATÉGORIES --- */
+  /* Cartes plus grandes sur desktop */
+  .categorie-carte__image {
+    width: 90px;
+    height: 90px;
+  }
+
+  /* --- ANNONCES --- */
+  /* Hauteur d'image plus grande sur desktop */
+  .carte-annonce__image {
+    height: 160px;
+  }
+}
+
+
+/* ===================================================
+   BREAKPOINT 320px — TRÈS PETITS MOBILES
+   Pour les téléphones très anciens ou petits
+   =================================================== */
+@media (max-width: 360px) {
+  /* Titre hero plus petit sur très petit écran */
+  .hero__titre {
+    font-size: 1.6rem;
+  }
+
+  /* Stats en colonne sur très petit écran */
+  .hero__stats {
+    flex-direction: column;
+    gap: var(--espace-md);
+  }
+
+  /* 1 seule colonne pour les annonces */
+  .annonces__grille {
+    grid-template-columns: 1fr;
+  }
+}

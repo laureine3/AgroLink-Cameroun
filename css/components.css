@@ -1,0 +1,80 @@
+/* ============================================================
+   AGROLINK CAMEROUN — components.css
+   Boutons et composants réutilisables
+   ============================================================ */
+
+/* ===================================================
+   BOUTONS
+   ici On crée un style de base ".btn"
+   puis des variantes : btn--orange, btn--blanc, btn--voir
+   =================================================== */
+
+/* Style de base commun à tous les boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: var(--police-titre);
+  font-size: var(--taille-sm);
+  font-weight: 600;
+  cursor: pointer;
+  /* cursor pointer = montre une main au survol */
+  border: 2px solid transparent;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+  /* white-space nowrap = le texte ne se coupe pas */
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ombre-btn);
+  /* Au survol : légère élévation */
+}
+
+.btn:active {
+  transform: translateY(0);
+  /* Au clic : revient à sa position */
+}
+
+/* --- Bouton orange : "Voir les annonces" --- */
+.btn--orange {
+  background-color: var(--orange);
+  color: var(--blanc);
+  border-color: var(--orange);
+}
+
+.btn--orange:hover {
+  background-color: #D06010;
+  /* Orange plus foncé au survol */
+  border-color: #D06010;
+}
+
+/* --- Bouton blanc : "Publier une annonce" --- */
+.btn--blanc {
+  background-color: transparent;
+  color: var(--blanc);
+  border-color: var(--blanc);
+}
+
+.btn--blanc:hover {
+  background-color: rgba(255,255,255,0.15);
+  /* Légèrement opaque au survol */
+}
+
+/* --- Bouton "Voir" sur les cartes annonces --- */
+.btn--voir {
+  background-color: transparent;
+  color: var(--texte-noir);
+  border: 1.5px solid var(--gris-clair);
+  padding: 4px 14px;
+  font-size: var(--taille-xs);
+  border-radius: var(--arrondi-sm);
+}
+
+.btn--voir:hover {
+  border-color: var(--vert-principal);
+  color: var(--vert-principal);
+}
